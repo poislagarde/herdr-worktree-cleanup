@@ -118,7 +118,9 @@ class PluginTests(unittest.TestCase):
             value = {"result": {}}
         elif command[:2] == ("pane", "split"):
             value = {"result": {"pane": {"pane_id": "revived"}}}
-        elif command[:2] in {("pane", "run"), ("pane", "close")}:
+        elif command[:2] == ("pane", "run"):
+            return subprocess.CompletedProcess(argv, 0, "", "")  # Herdr prints nothing on success
+        elif command[:2] == ("pane", "close"):
             value = {"result": {}}
         else:
             self.fail("unexpected Herdr command: " + repr(command))
