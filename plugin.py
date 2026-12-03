@@ -70,6 +70,8 @@ class Herdr:
             )
             if result.returncode:
                 raise Keep("Herdr state unavailable: " + " ".join(args[:2]))
+            if raw and not result.stdout.strip():
+                return {}  # `pane run` succeeds without printing anything
             value = object_json(result.stdout)
             if value.get("error"):
                 raise Keep("Herdr API returned an error")
